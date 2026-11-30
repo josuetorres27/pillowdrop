@@ -17,7 +17,7 @@
 ### A. Unified `ShutdownAction` & `CallController` Abstractions
 1. **`HangUpCallAction` (`WhatsAppCallHandler` implementing `CallController`):**
    - Uses `PillowDropNotificationService` (`NotificationListenerService`) to inspect ongoing notifications from `com.whatsapp` and `com.whatsapp.w4b`.
-   - **Accent- & Emoji-Resilient Contact Whitelist:** Normalizes notification titles via Unicode NFD decomposition (stripping diacritics, emojis, and punctuation) so a keyword like `muñequita` matches `"Mi Muñequita ❤️"`.
+   - **Accent- & Emoji-Resilient Contact Whitelist:** Normalizes notification titles via Unicode NFD decomposition (stripping diacritics, emojis, and punctuation) so a keyword like `alex` matches `"Álex 🌙"`. The keyword is empty by default and must be set by the user.
    - **Bilingual Hang-Up Matching:** Detects semantic call-dismiss actions and case/accent-insensitive labels across English (`hang up`, `end call`, `decline`, `leave`) and Spanish (`colgar`, `finalizar`, `terminar`, `rechazar`), invoking `Notification.Action.actionIntent.send()`.
 2. **`CloseBackgroundAppsAction` ("Nuke" / App Selector):**
    - Runs *after* call termination (with a short settle delay so WhatsApp exits its foreground VoIP state first) and invokes `ActivityManager.killBackgroundProcesses()` on user-selected apps or all non-protected launchable apps.
